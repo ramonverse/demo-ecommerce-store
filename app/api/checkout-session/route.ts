@@ -20,7 +20,12 @@ export async function POST(request: Request) {
       );
     }
 
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3001";
+    const requestOrigin = new URL(request.url).origin;
+    const configuredAppUrl = process.env.NEXT_PUBLIC_APP_URL;
+    const appUrl =
+      configuredAppUrl && !configuredAppUrl.includes("localhost")
+        ? configuredAppUrl
+        : requestOrigin;
     const stripe = getStripe();
     const session = await stripe.checkout.sessions.create({
       ui_mode: "embedded",
