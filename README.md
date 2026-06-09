@@ -32,7 +32,7 @@ After `STRIPE_SECRET_KEY` is set, run:
 npm run seed
 ```
 
-The script creates one Stripe Product and one one-time Price for each cap, then writes the generated `STRIPE_PRICE_ID_*` values into `.env`.
+The script creates one Stripe Product and one one-time Price for each cap, ensures the `HATS20` promotion code exists, then writes the generated `STRIPE_PRICE_ID_*` values into `.env`.
 
 ## Run
 

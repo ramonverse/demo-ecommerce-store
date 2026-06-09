@@ -35,6 +35,36 @@ function serializeEnv(values: Record<string, string>) {
   return [...ordered, ...rest].join("\n") + "\n";
 }
 
+async function ensurePromoCode(stripe: Stripe) {
+  const existingPromotionCodes = await stripe.promotionCodes.list({
+    code: "HATS20",
+    limit: 1
+  });
+
+  if (existingPromotionCodes.data[0]) {
+    console.log("Promotion code HATS20 already exists.");
+    return;
+  }
+
+  const coupon = await stripe.coupons.create({
+    percent_off: 20,
+    duration: "forever",
+    name: "Bay Area Cap Co. HATS20",
+    metadata: {
+      demo_store: "bay-area-cap-co",
+      code: "HATS20"
+    }
+  });
+
+  await stripe.promotionCodes.create({
+    coupon: coupon.id,
+    code: "HATS20",
+    active: true
+  });
+
+  console.log("Created promotion code HATS20.");
+}
+
 async function main() {
   const currentEnv = existsSync(envPath) ? parseEnv(readFileSync(envPath, "utf8")) : {};
   const secretKey = process.env.STRIPE_SECRET_KEY ?? currentEnv.STRIPE_SECRET_KEY;
@@ -76,6 +106,8 @@ async function main() {
     nextEnv[product.envKey] = price.id;
     console.log(`${product.name}: ${price.id}`);
   }
+
+  await ensurePromoCode(stripe);
 
   writeFileSync(envPath, serializeEnv(nextEnv));
   console.log(`\nUpdated ${envPath}`);
