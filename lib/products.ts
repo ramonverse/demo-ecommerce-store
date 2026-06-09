@@ -24,7 +24,7 @@ export const products: Product[] = [
   },
   {
     slug: "microsoft",
-    name: "Microsoft Cloud Cap {{crm.first_name}} �",
+    name: "Microsoft Cloud Cap",
     badge: "Microsoft",
     description: "Navy cap with a crisp four-panel software-era badge.",
     price: 3600,
@@ -59,7 +59,7 @@ export const products: Product[] = [
     description: "Dark teal cap with a technical badge for semiconductor admirers.",
     price: 4000,
     color: "Dark teal",
-    image: "https://cdn.bayareacap.co/products/asml-cap.png",
+    image: "/products/asml-cap.png",
     envKey: "STRIPE_PRICE_ID_ASML"
   }
 ];
