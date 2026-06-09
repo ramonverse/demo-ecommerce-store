@@ -24,7 +24,7 @@ export const products: Product[] = [
   },
   {
     slug: "microsoft",
-    name: "Microsoft Cloud Cap {{crm.first_name}} �",
+    name: "Microsoft Cloud Cap",
     badge: "Microsoft",
     description: "Navy cap with a crisp four-panel software-era badge.",
     price: 3600,
