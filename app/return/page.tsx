@@ -9,11 +9,19 @@ export default async function ReturnPage({
   const { session_id: sessionId } = await searchParams;
   let status = "unknown";
   let email: string | null = null;
+  let message =
+    "Stripe returned control to the app. You can start another checkout any time.";
 
   if (sessionId) {
-    const session = await getStripe().checkout.sessions.retrieve(sessionId);
-    status = session.status ?? "unknown";
-    email = session.customer_details?.email ?? null;
+    try {
+      const session = await getStripe().checkout.sessions.retrieve(sessionId);
+      status = session.status ?? "unknown";
+      email = session.customer_details?.email ?? null;
+    } catch {
+      status = "invalid";
+      message =
+        "We could not verify that checkout session. Start a new order from the store if needed.";
+    }
   }
 
   return (
@@ -23,7 +31,7 @@ export default async function ReturnPage({
       <p>
         {status === "complete"
           ? `Thanks${email ? `, ${email}` : ""}. Your demo cap order is confirmed.`
-          : "Stripe returned control to the app. You can start another checkout any time."}
+          : message}
       </p>
       <Link href="/">Back to store</Link>
     </main>
