@@ -84,6 +84,10 @@ export default function Home() {
               Shop caps
             </a>
           </div>
+          <div className="promo-callout">
+            <span>HATS20</span>
+            <p>Use promo code HATS20 at checkout for 20% off your demo drop.</p>
+          </div>
         </div>
 
         <div className="hero-showcase" aria-hidden="true">

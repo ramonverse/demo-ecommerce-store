@@ -135,6 +135,35 @@ h1 {
   margin-top: 28px;
 }
 
+.promo-callout {
+  display: flex;
+  max-width: 480px;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  border: 1px dashed rgba(15, 118, 110, 0.42);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  background: rgba(204, 251, 241, 0.54);
+}
+
+.promo-callout span {
+  flex: 0 0 auto;
+  border-radius: 6px;
+  background: var(--foreground);
+  color: var(--primary-foreground);
+  padding: 6px 9px;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.promo-callout p {
+  margin: 0;
+  color: var(--foreground);
+  font-size: 0.94rem;
+  line-height: 1.35;
+}
+
 .button-link,
 button {
   display: inline-flex;
